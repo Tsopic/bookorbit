@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { useLegalNotices } from './useLegalNotices'
 
+defineOptions({ inheritAttrs: false })
 const { t } = useI18n()
 const { openLegalNotices } = useLegalNotices()
 
@@ -9,7 +10,10 @@ const PROJECT_URL = 'https://github.com/bookorbit/bookorbit'
 </script>
 
 <template>
-  <div class="relative z-10 flex items-center justify-center gap-1.5 text-[11px] text-foreground">
+  <p class="relative mt-3 max-w-md text-center text-xs text-muted-foreground">
+    This is a modified version of BookOrbit and is not an official BookOrbit release. · 12 December 2026
+  </p>
+  <div v-bind="$attrs" class="relative z-10 flex items-center justify-center gap-1.5 text-[11px] text-foreground">
     <a
       :href="PROJECT_URL"
       target="_blank"
