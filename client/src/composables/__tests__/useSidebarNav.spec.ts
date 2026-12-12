@@ -98,7 +98,7 @@ describe('sidebar nav registry', () => {
   it('places Dashboard, Book Dock, Requests, Tools and Jobs in the primary zone, above the entity sections', () => {
     const primary = SIDEBAR_NAV_REGISTRY.filter((candidate) => candidate.zone === 'primary').map((candidate) => candidate.id)
 
-    expect(primary).toEqual(['dashboard', 'book-dock', 'book-requests', 'tools', 'jobs'])
+    expect(primary).toEqual(['dashboard', 'book-dock', 'discover', 'book-requests', 'tools', 'jobs'])
   })
 
   it('shows Jobs to anyone holding a permission that sees jobs, whatever the story-guide switches', () => {
@@ -146,6 +146,13 @@ describe('sidebar nav registry', () => {
 
   it('shows Book Dock once the user holds book_dock_access', () => {
     expect(allowedIds(makeContext({ permissions: ['book_dock_access'] }))).toContain('book-dock')
+  })
+
+  it('shows Discover only to readers with visible Requests and permission to request', () => {
+    expect(allowedIds(makeContext({ permissions: ['book_request_access'] }))).toContain('discover')
+    expect(allowedIds(makeContext())).not.toContain('discover')
+    expect(allowedIds(makeContext({ permissions: ['book_request_access'], showBookRequests: false }))).not.toContain('discover')
+    expect(entry('discover').isActive(makeRoute('discover'))).toBe(true)
   })
 
   it('shows Requests once the user holds book_request_access', () => {

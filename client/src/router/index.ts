@@ -570,6 +570,12 @@ export const routes: RouteRecordRaw[] = [
         ],
       },
       {
+        path: '/discover',
+        name: 'discover',
+        component: () => import('@/features/discover/DiscoverPage.vue'),
+        meta: { titleRow: true, requiredPermission: Permission.BookRequestAccess, title: () => t('titles.discover') },
+      },
+      {
         path: '/book-dock',
         name: 'book-dock',
         component: () => import('@/views/BookDockView.vue'),

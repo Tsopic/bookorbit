@@ -83,7 +83,8 @@ export function registerAuthGuard(router: Router): void {
 
     if (
       user.value.settings.showBookRequests === false &&
-      (to.name === 'book-requests' ||
+      (to.name === 'discover' ||
+        to.name === 'book-requests' ||
         to.name === 'book-request-detail' ||
         to.name === 'book-request-releases' ||
         to.name === 'settings-admin-requests')

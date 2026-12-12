@@ -40,6 +40,11 @@ const ADDITIONAL_TERMS_URL = `${PROJECT_URL}/blob/main/ADDITIONAL_TERMS.md`
         </div>
 
         <div class="mt-6 space-y-4 text-sm">
+          <div class="space-y-2 rounded-lg border border-border p-3">
+            <p class="font-semibold">Folio · 12 December 2026</p>
+            <p>This is a modified version of BookOrbit and is not an official BookOrbit release.</p>
+            <a class="font-medium text-primary underline" href="/folio-source.tar.gz" download>Download the complete source for this version</a>
+          </div>
           <a
             :href="PROJECT_URL"
             target="_blank"

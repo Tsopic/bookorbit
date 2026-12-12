@@ -3,7 +3,7 @@ import { computed, onMounted, provide, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
-import { BookPlus, Info, SearchX, TriangleAlert, X } from '@lucide/vue'
+import { BookPlus, Compass, Info, SearchX, TriangleAlert, X } from '@lucide/vue'
 import { Permission } from '@bookorbit/types'
 import type { BookRequestBulkResult, BookRequestItem, BookRequestSortField } from '@bookorbit/types'
 import PageTitleRow from '@/components/page-header/PageTitleRow.vue'
@@ -818,6 +818,14 @@ const emptyMessage = computed(() => {
       </template>
       <template #facts>
         <span class="truncate max-md:hidden">{{ t('bookRequests.tagline') }}</span>
+      </template>
+      <template #actions>
+        <RouterLink
+          to="/discover"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-muted"
+        >
+          <Compass :size="16" />{{ t('titles.discover') }}
+        </RouterLink>
       </template>
     </PageTitleRow>
 

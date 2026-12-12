@@ -1,0 +1,22 @@
+services:
+  app:
+    image: ghcr.io/bookorbit/bookorbit@sha256:c0f918854cfe3c19f2e7f0480e38ddadb0a577d182c902ecc7f0dffc0e634a92
+    volumes:
+      - ./discovery/client:/app/public:ro
+      - ./discovery/catalog:/app/public/discovery-data:ro
+  catalog:
+    image: python:3.13-alpine@sha256:2d9aefe2fef018a7eb2c13064c89c71929800fd2e5dccdbf52ea5da5bb8d929a
+    user: "1001:1001"
+    command: ["python", "-B", "/worker/catalog.py", "/catalog"]
+    restart: unless-stopped
+    networks: [catalog]
+    read_only: true
+    mem_limit: 192m
+    cpus: 0.5
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./discovery/worker:/worker:ro
+      - ./discovery/catalog:/catalog
+networks:
+  catalog: {}
